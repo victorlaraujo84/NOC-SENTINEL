@@ -1,6 +1,6 @@
 # NOC Sentinel — Coordenador Virtual de NOC & QA Noturno
 
-Plataforma web e motor de monitoramento noturno para chamados no Jira Service Management, acionamentos de operadoras no Chatwoot e cobrança bidirecional de analistas no Microsoft Teams, com apoio serializado de LLM local (`qwen3:1.7b` via Ollama).
+Plataforma web e motor de monitoramento noturno para chamados no ITSM, acionamentos de operadoras no Chatwoot e cobrança bidirecional de analistas no Microsoft Teams, com apoio serializado de LLM local (`qwen3:1.7b` via Ollama).
 
 ---
 
