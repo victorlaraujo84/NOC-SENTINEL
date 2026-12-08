@@ -1,0 +1,89 @@
+{
+  "n8nIngest": {
+    "endpoint": "POST /api/integrations/n8n/ingest",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-n8n-webhook-secret": "<N8N_WEBHOOK_SECRET>"
+    },
+    "requestExampleCreateOrUpdate": {
+      "eventId": "jira-NOC-5102-2026-12-09T04:05:00Z",
+      "source": "jira",
+      "chamado": {
+        "key": "NOC-5102",
+        "titulo": "Queda BGP POP Campinas — Link Principal Vivo",
+        "cliente": "Grupo Horizonte Logística",
+        "circuito": "CPS-BGP-209",
+        "operadora": "Vivo Empresas",
+        "prioridade": "Crítico",
+        "analistaResponsavel": null,
+        "slaConsumidoPercent": 45,
+        "incidenteJiraEncerrado": false,
+        "chatwootConversationId": "CW-10944",
+        "jiraUrl": "https://empresa.atlassian.net/browse/NOC-5102"
+      }
+    },
+    "expectedResponseCreated": {
+      "ok": true,
+      "status": 201,
+      "deduplicated": false,
+      "createdTicket": true,
+      "createdAlert": true,
+      "chamadoKey": "NOC-5102",
+      "message": "Chamado NOC-5102 processado via n8n."
+    }
+  },
+  "chatwootWebhook": {
+    "endpoint": "POST /api/webhooks/chatwoot",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-n8n-webhook-secret": "<N8N_WEBHOOK_SECRET>"
+    },
+    "requestExample": {
+      "accountId": "1",
+      "conversationId": "CW-10944",
+      "messageId": "cw-msg-77120",
+      "author": "Suporte Vivo",
+      "text": "Referente ao NOC-5102: protocolo #VIV-552190 registrado, equipe em deslocamento.",
+      "createdAtUtc": "2026-12-09T04:10:00.000Z"
+    }
+  },
+  "teamsReplyAsyncWebhook": {
+    "endpoint": "POST /api/webhooks/teams-reply",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-teams-webhook-secret": "<TEAMS_WEBHOOK_SECRET>"
+    },
+    "note": "No modo real, senderExternalId (ou from.aadObjectId / from.id) deve corresponder ao usuarios.teams_user_id de um operador ativo.",
+    "requestExample": {
+      "messageId": "teams-activity-9001",
+      "conversationId": "19:abc@thread.tacv2",
+      "replyToMessageId": "bot-msg-500",
+      "chamadoKey": "NOC-5102",
+      "from": {
+        "aadObjectId": "29:aad-rafael-mendes"
+      },
+      "text": "Já cobrei a operadora, protocolo #VIV-552190, retorno em 20 minutos"
+    },
+    "expectedResponseAsync202": {
+      "status": 202,
+      "ok": true,
+      "accepted": true,
+      "deduplicated": false,
+      "inboxEventId": "inbox-...",
+      "jobId": "llm-...",
+      "statusUrl": "/api/inbox/inbox-..."
+    }
+  },
+  "inboxStatusPoll": {
+    "endpoint": "GET /api/inbox/:id",
+    "headers": {
+      "Authorization": "Bearer <SESSION_TOKEN>"
+    }
+  },
+  "ollamaProbe": {
+    "endpoint": "POST /api/integrations/ollama/probe",
+    "headers": {
+      "Authorization": "Bearer <SESSION_TOKEN>"
+    }
+  }
+}

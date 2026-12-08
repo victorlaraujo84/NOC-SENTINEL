@@ -1,0 +1,88 @@
+{
+  "name": "NOC Sentinel - Chatwoot Webhook Relay",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "noc-chatwoot-inbound",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "cw-webhook-trigger",
+      "name": "Webhook Chatwoot",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first()?.json?.body || $input.first()?.json || {};\nconst conv = body.conversation || {};\nconst sender = body.sender || {};\nconst text = String(body.content || '').trim();\nif (!text || body.event === 'conversation_status_changed') {\n  return [];\n}\nreturn [{\n  json: {\n    accountId: String(body.account?.id || '1'),\n    conversationId: String(conv.id || body.conversation_id || ''),\n    messageId: String(body.id || ''),\n    parentMessageId: body.content_attributes?.in_reply_to ? String(body.content_attributes.in_reply_to) : null,\n    author: sender.name || 'Operadora',\n    text,\n    createdAtUtc: body.created_at ? new Date(Number(body.created_at) * 1000).toISOString() : new Date().toISOString(),\n    structuredJiraKey: conv.custom_attributes?.jira_key || null\n  }\n}];"
+      },
+      "id": "cw-normalize-msg",
+      "name": "Normalizar Mensagem Chatwoot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{($env.NOC_API_URL || 'http://plataforma:3000') + '/api/webhooks/chatwoot'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-n8n-webhook-secret",
+              "value": "={{$env.N8N_WEBHOOK_SECRET}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "cw-forward-noc",
+      "name": "Encaminhar para NOC Sentinel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Normalizar Mensagem Chatwoot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar Mensagem Chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Encaminhar para NOC Sentinel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1"
+}

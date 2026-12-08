@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-server
+.git
+.env
+.env.*
+!.env.example
+tests
+design
+n8n
+*.log
+tmp
+.tmp
+.DS_Store

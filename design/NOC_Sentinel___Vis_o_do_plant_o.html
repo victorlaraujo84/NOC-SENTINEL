@@ -1,0 +1,1106 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOC Sentinel — Visão do plantão</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2911a44802154c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#4A2E00',
+        'on-secondary-container': '#FFDDB8',
+        'surface': '#111315',
+        'surface-container-lowest': '#0B0D0E',
+        'surface-container-low': '#171A1D',
+        'surface-container': '#1D2024',
+        'surface-container-high': '#25292E',
+        'surface-container-highest': '#2E3339',
+        'on-surface': '#E6E8EB',
+        'on-surface-variant': '#A5AEB8',
+        'outline': '#6E7781',
+        'outline-variant': '#2D333B',
+        'critical': '#FF897D',
+        'on-critical': '#410002',
+        'critical-container': '#5C1414',
+        'on-critical-container': '#FFDAD6',
+        'warning': '#FFB95F',
+        'on-warning': '#3A2200',
+        'warning-container': '#4A2E00',
+        'on-warning-container': '#FFE3B8',
+        'normal': '#34D399',
+        'on-normal': '#003824',
+        'normal-container': '#064E3B',
+        'on-normal-container': '#A7F3D0',
+        'unavailable': '#9CA3AF',
+        'on-unavailable': '#111827',
+        'unavailable-container': '#272B30',
+        'on-unavailable-container': '#D1D5DB',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#5C1414',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-[228px] shrink-0 bg-surface-container-low border-r border-outline-variant min-h-screen flex flex-col justify-between">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-4 py-4 border-b border-outline-variant flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">shield_with_heart</span>
+              <span class="font-headline text-title-md text-on-surface">NOC Sentinel</span>
+            </div>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant font-mono text-mono-sm text-on-surface-variant">v1.0</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Coordenador Virtual &amp; QA Noturno</p>
+          <span class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-warning-container text-on-warning-container border border-warning w-fit">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-md">Protótipo · Dados fictícios</span>
+          </span>
+        </div>
+
+        <!-- Primary Navigation (10 sections) -->
+        <nav aria-label="Navegação principal" class="p-3 flex flex-col gap-1">
+          <a href="#visao-do-plantao" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-primary-container text-on-primary-container border border-primary">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md">Visão do plantão</span>
+            </span>
+          </a>
+
+          <a href="#chamados-monitorados" onclick="showSimToast(&#39;Navegação simulada: Chamados monitorados&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+              <span class="font-label text-label-md">Chamados monitorados</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14</span>
+          </a>
+
+          <a href="#alertas-e-desvios" onclick="showSimToast(&#39;Navegação simulada: Alertas e desvios&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+              <span class="font-label text-label-md">Alertas e desvios</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded bg-critical-container text-on-critical-container border border-critical tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">5</span>
+            </span>
+          </a>
+
+          <a href="#operadoras" onclick="showSimToast(&#39;Navegação simulada: Operadoras e acionamentos&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span class="font-label text-label-md">Operadoras e acionamentos</span>
+            </span>
+          </a>
+
+          <a href="#escalonamentos" onclick="showSimToast(&#39;Navegação simulada: Escalonamentos&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+              <span class="font-label text-label-md">Escalonamentos</span>
+            </span>
+            <span data-component-id="badge-numeric-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded bg-warning-container text-on-warning-container border border-warning tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1</span>
+            </span>
+          </a>
+
+          <a href="#regras" onclick="showSimToast(&#39;Navegação simulada: Regras e procedimentos&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rule</span>
+              <span class="font-label text-label-md">Regras e procedimentos</span>
+            </span>
+          </a>
+
+          <a href="#escala" onclick="showSimToast(&#39;Navegação simulada: Escala de plantão&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-md">Escala de plantão</span>
+            </span>
+          </a>
+
+          <a href="#passagem-de-turno" onclick="showSimToast(&#39;Navegação simulada: Passagem de turno&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+              <span class="font-label text-label-md">Passagem de turno</span>
+            </span>
+          </a>
+
+          <a href="#integracoes" onclick="showSimToast(&#39;Navegação simulada: Integrações e auditoria&#39;)" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings_input_component</span>
+              <span class="font-label text-label-md">Integrações e auditoria</span>
+            </span>
+          </a>
+
+          <div class="my-1.5 border-t border-outline-variant"></div>
+
+          <a href="#agente-do-plantao" onclick="showSimToast(&#39;Navegação simulada: Agente do plantão (LLM Local)&#39;)" class="flex flex-col gap-1 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">smart_toy</span>
+              <span class="font-label text-label-lg">Agente do plantão</span>
+            </span>
+            <span id="nav-llm-status" class="pl-7 font-mono text-mono-sm text-normal tabular-nums">Agente ativo · últ. exec. 05h04</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Shift Role Footer -->
+      <div class="p-4 border-t border-outline-variant bg-surface-container-lowest flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-lg text-on-surface">Rafael Mendes</span>
+          <span class="px-2 py-0.5 rounded bg-surface-container-high font-mono text-mono-sm text-primary">Analista</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Turno Noturno · 22:00–06:00 BRT</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Monitoramento contínuo n8n ativo</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Shift & Integration Health Bar -->
+      <header class="bg-surface-container-low border-b border-outline-variant px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span>
+            <span class="font-body text-body-md text-on-surface-variant">Plantonista:</span>
+            <span class="font-label text-label-lg text-on-surface">Rafael Mendes</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">supervisor_account</span>
+            <span class="font-body text-body-md text-on-surface-variant">Coordenador:</span>
+            <span class="font-label text-label-lg text-on-surface">Camila Duarte</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Integration Status Pills -->
+          <div id="header-integrations" class="flex flex-wrap items-center gap-2">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Jira</span>
+            </span>
+            <span id="pill-chatwoot" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Chatwoot</span>
+            </span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Teams</span>
+            </span>
+            <span id="pill-llm" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Agente ativo · 05h04</span>
+            </span>
+          </div>
+
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+
+          <div class="flex items-center gap-3 font-mono text-mono-sm text-on-surface tabular-nums">
+            <span id="sync-status-text">Dados: 05:02 BRT</span>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface" id="live-clock">05:04 BRT</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-5 flex flex-col gap-5">
+
+        <!-- Title + Prototype Scenario Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Visão do plantão</h1>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Fila operacional ordenada por urgência · Monitoramento contínuo Jira, Chatwoot e Teams via n8n local.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-2">
+            <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">tune</span>
+            <label for="prototype-state" class="font-label text-label-md text-on-surface-variant">Cenário do protótipo:</label>
+            <select id="prototype-state" onchange="setPrototypeState(this.value)" class="bg-surface-container-high text-on-surface border border-outline-variant rounded px-2.5 py-1 font-label text-label-md focus:border-primary focus:ring-0">
+              <option value="default">Operação com desvios (padrão)</option>
+              <option value="integration-down">Integração indisponível (Chatwoot + LLM)</option>
+              <option value="stale">Dados desatualizados (atraso 14m)</option>
+              <option value="loading">Estado de carregamento</option>
+              <option value="error">Erro de coleta no backend</option>
+              <option value="empty">Plantão sem incidentes</option>
+            </select>
+            <button type="button" onclick="simulateSync()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
+              <span>Sincronizar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic System Alert Banner (Hidden in normal state, visible in degraded/stale/error) -->
+        <div id="system-banner" class="hidden rounded p-4 border flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span id="system-banner-icon" class="material-symbols-outlined text-[22px] mt-0.5" aria-hidden="true">cloud_off</span>
+            <div class="flex flex-col gap-1">
+              <h2 id="system-banner-title" class="font-title text-title-md"></h2>
+              <p id="system-banner-desc" class="font-body text-body-md"></p>
+            </div>
+          </div>
+          <button type="button" onclick="setPrototypeState(&#39;default&#39;)" class="shrink-0 px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest font-label text-label-md">
+            Restaurar conexão simulada
+          </button>
+        </div>
+
+        <!-- KPI Summary Strip (6 operational counters) -->
+        <section aria-label="Indicadores do plantão" class="grid grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Chamados críticos abertos</h2>
+              <span class="material-symbols-outlined text-[20px] text-critical" aria-hidden="true">error</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-criticos" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">2</p>
+              <span id="kpi-criticos-sub" data-design-text-token="body-md" class="font-body text-body-md text-critical">1 sem responsável</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">SLAs em risco</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-slas" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+              <span id="kpi-slas-sub" data-design-text-token="body-md" class="font-body text-body-md text-warning tabular-nums">Menor prazo: 02min</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Operadoras sem retorno</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">phone_missed</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-operadoras" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">2</p>
+              <span id="kpi-operadoras-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Maior espera: 48min</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Aguardando resposta no Teams</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">mark_chat_unread</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-alertas" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">1 sem providência</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Escalonamentos ativos</h2>
+              <span class="material-symbols-outlined text-[20px] text-critical" aria-hidden="true">trending_up</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p id="kpi-escalonamentos" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1</p>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-critical">Nível Coordenador</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded p-4 flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Saúde das integrações</h2>
+              <span id="kpi-saude-icon" class="material-symbols-outlined text-[20px] text-normal" aria-hidden="true">check_circle</span>
+            </header>
+            <div class="flex flex-col gap-0.5">
+              <p id="kpi-saude" data-design-text-token="body-md" class="font-label text-label-lg text-on-surface tabular-nums">Conexão: 4/4 ativas</p>
+              <span id="kpi-saude-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-normal tabular-nums">Atualização: em dia (05:02 BRT)</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter Bar -->
+        <section aria-label="Filtros da fila de trabalho" class="bg-surface-container rounded p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="f-prioridade" class="font-label text-label-md text-on-surface-variant">Prioridade</label>
+              <select id="f-prioridade" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todas</option>
+                <option value="Crítico">Crítico</option>
+                <option value="Atenção">Atenção</option>
+                <option value="Normal">Normal</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-operadora" class="font-label text-label-md text-on-surface-variant">Operadora</label>
+              <select id="f-operadora" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todas</option>
+                <option value="Vivo Empresas">Vivo Empresas</option>
+                <option value="Claro Empresas">Claro Empresas</option>
+                <option value="Embratel">Embratel</option>
+                <option value="Oi Soluções">Oi Soluções</option>
+                <option value="Algar Telecom">Algar Telecom</option>
+                <option value="TIM Corp">TIM Corp</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-cliente" class="font-label text-label-md text-on-surface-variant">Cliente</label>
+              <select id="f-cliente" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todos</option>
+                <option value="Banco Atlântico">Banco Atlântico</option>
+                <option value="Rede Varejo Sul">Rede Varejo Sul</option>
+                <option value="Porto Logística">Porto Logística</option>
+                <option value="Hospital Santa Clara">Hospital Santa Clara</option>
+                <option value="FinTech Meridian">FinTech Meridian</option>
+                <option value="Seguradora Horizonte">Seguradora Horizonte</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-responsavel" class="font-label text-label-md text-on-surface-variant">Analista</label>
+              <select id="f-responsavel" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todos</option>
+                <option value="Sem responsável">Sem responsável</option>
+                <option value="Rafael Mendes">Rafael Mendes</option>
+                <option value="Bruno Costa">Bruno Costa</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-status" class="font-label text-label-md text-on-surface-variant">Resposta Teams</label>
+              <select id="f-status" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todas</option>
+                <option value="Aguardando resposta">Aguardando resposta</option>
+                <option value="Respondeu sem providência">Respondeu sem providência</option>
+                <option value="Compromisso registrado">Compromisso registrado</option>
+                <option value="Sem resposta">Sem resposta (escalado)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-desvio" class="font-label text-label-md text-on-surface-variant">Tipo de desvio</label>
+              <select id="f-desvio" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value>Todos</option>
+                <option value="Sem responsável">Sem responsável</option>
+                <option value="Escalonamento">Escalonamento</option>
+                <option value="Operadora sem retorno">Operadora sem retorno</option>
+                <option value="SLA em risco">SLA em risco</option>
+                <option value="Vínculo ambíguo">Vínculo ambíguo</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="f-periodo" class="font-label text-label-md text-on-surface-variant">Período</label>
+              <select id="f-periodo" onchange="applyFilters()" class="bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 font-body text-body-md focus:border-primary focus:ring-0">
+                <option value="turno">Turno atual (22h–06h)</option>
+                <option value="2h">Últimas 2 horas</option>
+                <option value="24h">Últimas 24 horas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <span id="queue-count" class="font-body text-body-md text-on-surface-variant tabular-nums">
+              Exibindo 6 de 6 ocorrências ordenadas por urgência
+            </span>
+            <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+              <span>Limpar filtros</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Operational Work Queue (6 columns, never clipped) -->
+        <section aria-label="Fila de trabalho por urgência" class="bg-surface-container rounded overflow-hidden">
+          <div id="queue-table-wrapper" class="w-full overflow-x-auto">
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant whitespace-nowrap" aria-sort="none">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Chamado</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant whitespace-nowrap" aria-sort="none">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Desvio</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant whitespace-nowrap" aria-sort="none">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Analista acionado</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant whitespace-nowrap" aria-sort="none">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Resposta no Teams</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant whitespace-nowrap" aria-sort="ascending">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Prazo</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-on-surface-variant text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Próxima ação</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody" class="divide-y divide-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty / Loading / Error State Container -->
+          <div id="queue-state-panel" class="hidden p-10 flex flex-col items-center justify-center text-center gap-3">
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Slide-over Detail & Teams Follow-up Inspector Drawer -->
+    <aside id="detail-drawer" class="hidden w-[460px] shrink-0 bg-surface-container-low border-l border-outline-variant min-h-screen flex flex-col justify-between">
+      <div class="p-6 flex flex-col gap-5 overflow-y-auto">
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span id="drawer-key" class="font-mono text-mono-md text-primary tabular-nums">NOC-4821</span>
+              <span id="drawer-priority-badge"></span>
+            </div>
+            <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface">Queda de sessão BGP primária</h2>
+            <p id="drawer-meta" class="font-body text-body-md text-on-surface-variant"></p>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fechar painel" onclick="closeDrawer()" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Teams Outreach & Analyst Response Cycle (Centerpiece) -->
+        <div class="bg-surface-container rounded p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2 font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">forum</span>
+              <span>Ciclo de cobrança no Teams</span>
+            </span>
+            <span id="drawer-teams-badge"></span>
+          </div>
+
+          <div class="flex flex-col gap-2.5 font-body text-body-md">
+            <div class="bg-surface-container-low rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Última cobrança enviada</span>
+              <p id="drawer-teams-outreach" class="text-on-surface"></p>
+            </div>
+            <div class="bg-surface-container-low rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Resposta do analista</span>
+              <p id="drawer-teams-reply" class="text-on-surface"></p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="font-label text-label-md text-on-surface-variant">Próximo acompanhamento:</span>
+              <span id="drawer-next-followup" class="font-mono text-mono-md text-primary tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Deviation & Origin Links -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant">Descrição completa do desvio</span>
+          <p id="drawer-full-desc" class="font-body text-body-md text-on-surface"></p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="showSimToast(&#39;Abertura externa simulada: Jira &#39; + currentTicketKey)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <span>Abrir no Jira</span>
+            </button>
+            <button type="button" onclick="showSimToast(&#39;Abertura externa simulada: Chatwoot #&#39; + currentChatwootId)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span>Abrir no Chatwoot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Evidence-Based Summary -->
+        <div class="bg-surface-container rounded p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5 font-label text-label-lg text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+              <span>Evidências verificadas</span>
+            </span>
+            <span id="drawer-rule-version" class="font-mono text-mono-sm text-on-surface-variant">Regra R-01 (v2.4)</span>
+          </div>
+          <div id="drawer-ai-summary" class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant"></div>
+        </div>
+
+        <!-- Unified Timeline -->
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-on-surface">Linha do tempo</h3>
+          <div id="drawer-timeline" class="flex flex-col gap-3 border-l border-outline-variant pl-4 ml-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Operational Actions -->
+      <div class="p-4 border-t border-outline-variant bg-surface-container flex flex-col gap-2.5">
+        <span class="font-label text-label-md text-on-surface-variant">Ações operacionais (simuladas no protótipo)</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="performTicketAction(&#39;Cobrar no Teams agora&#39;)" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md">Cobrar no Teams</button>
+          <button type="button" onclick="performTicketAction(&#39;Reconhecer alerta&#39;)" class="px-3 py-2 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-md">Reconhecer</button>
+          <button type="button" onclick="performTicketAction(&#39;Adiar com justificativa (+15m)&#39;)" class="px-3 py-2 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-md">Adiar c/ justificativa</button>
+          <button type="button" onclick="performTicketAction(&#39;Resolver com evidência&#39;)" class="px-3 py-2 rounded bg-normal-container text-on-normal-container font-label text-label-md">Resolver c/ evidência</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Simulated Action Toast -->
+  <div id="sim-toast" class="hidden fixed bottom-5 right-5 z-50 bg-surface-container-highest text-on-surface border border-primary rounded px-4 py-3 flex items-center gap-2.5 max-w-md">
+    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">info</span>
+    <span id="sim-toast-msg" class="font-body text-body-md"></span>
+  </div>
+
+  <script>
+    const TICKETS = [
+      {
+        key: 'NOC-4821',
+        chatwootId: 'CW-9048',
+        cliente: 'Banco Atlântico',
+        circuito: 'SPO-BGP-104',
+        operadora: 'Vivo Empresas',
+        prioridade: 'Crítico',
+        analistaAcionado: 'Rafael Mendes',
+        teamsEstado: 'Aguardando resposta',
+        teamsTexto: 'Aguardando resposta — restam 02min',
+        teamsNivel: 'critical',
+        desvioCurto: 'Crítico sem responsável',
+        desvioCompleto: 'Chamado crítico aberto há 12 minutos no Jira sem analista atribuído. Cobrança automática enviada ao plantonista no Teams.',
+        tipoDesvio: 'Sem responsável',
+        prazoTexto: 'Restam 02min',
+        prazoNivel: 'critical',
+        acaoLabel: 'Assumir chamado',
+        titulo: 'Queda de sessão BGP primária — Agência Central',
+        regra: 'R-01 (v2.4)',
+        ultimaCobranca: '05:02 BRT — "NOC-4821 (Banco Atlântico) crítico sem responsável há 10m. Confirme quem assume até 05:06 BRT."',
+        respostaAnalista: 'Nenhuma resposta recebida no Teams até o momento.',
+        proximoAcompanhamento: '05:06 BRT (em 02min)',
+        fatos: [
+          'Jira NOC-4821 aberto às 04:52 BRT com severidade Crítico.',
+          'Cobrança enviada no Teams às 05:02 BRT para Rafael Mendes.'
+        ],
+        inferencia: 'Possível falha de última milha na região Centro-SP.',
+        ausencia: 'Protocolo da operadora e confirmação de aceite no Teams ausentes.',
+        timeline: [
+          { hora: '04:52 BRT', origem: 'Jira', texto: 'Chamado NOC-4821 criado por monitoramento Zabbix.' },
+          { hora: '05:02 BRT', origem: 'Agente Teams', texto: 'Cobrança enviada a Rafael Mendes (prazo de resposta: 4m).' }
+        ]
+      },
+      {
+        key: 'NOC-4817',
+        chatwootId: 'CW-9035',
+        cliente: 'Rede Varejo Sul',
+        circuito: 'POA-MPLS-220',
+        operadora: 'Claro Empresas',
+        prioridade: 'Crítico',
+        analistaAcionado: 'Rafael Mendes',
+        teamsEstado: 'Sem resposta',
+        teamsTexto: 'Sem resposta — escalado ao coordenador',
+        teamsNivel: 'critical',
+        desvioCurto: 'Escalonado ao coordenador',
+        desvioCompleto: 'Sem atualização da Claro Empresas há 55 minutos e sem resposta do analista após 2 cobranças no Teams. Escalonado para Camila Duarte.',
+        tipoDesvio: 'Escalonamento',
+        prazoTexto: 'Vencido há 09min',
+        prazoNivel: 'critical',
+        acaoLabel: 'Registrar providência',
+        titulo: 'Indisponibilidade total de link MPLS — CD Porto Alegre',
+        regra: 'R-04 (v3.1)',
+        ultimaCobranca: '04:55 BRT — Escalonamento Nível 2 enviado para Camila Duarte e Rafael Mendes no Teams.',
+        respostaAnalista: 'Sem resposta do analista dentro da janela de 10 minutos.',
+        proximoAcompanhamento: '05:10 BRT (reiteração Nível 2)',
+        fatos: [
+          'Protocolo Claro #20261208-7712 aberto às 03:40 BRT.',
+          'Escalonado para Coordenador Camila Duarte às 04:55 BRT.'
+        ],
+        inferencia: 'Risco de impacto na expedição das 06:00 BRT caso o failover 4G sature.',
+        ausencia: 'Previsão de normalização (ETR) ausente na última resposta do Chatwoot.',
+        timeline: [
+          { hora: '03:40 BRT', origem: 'Chatwoot', texto: 'Protocolo #20261208-7712 confirmado pela Claro.' },
+          { hora: '04:55 BRT', origem: 'Escalonamento', texto: 'Alerta escalado via Teams para Coordenador Camila Duarte.' }
+        ]
+      },
+      {
+        key: 'NOC-4819',
+        chatwootId: 'CW-9042',
+        cliente: 'Porto Logística',
+        circuito: 'STS-ETH-089',
+        operadora: 'Embratel',
+        prioridade: 'Atenção',
+        analistaAcionado: 'Rafael Mendes',
+        teamsEstado: 'Respondeu sem providência',
+        teamsTexto: 'Respondeu — providência não informada',
+        teamsNivel: 'warning',
+        desvioCurto: 'Operadora sem retorno',
+        desvioCompleto: 'Embratel sem retorno no Chatwoot #CW-9042 há 48 minutos. Analista respondeu "estou vendo" no Teams, mas sem informar protocolo ou ação.',
+        tipoDesvio: 'Operadora sem retorno',
+        prazoTexto: 'Restam 12min',
+        prazoNivel: 'warning',
+        acaoLabel: 'Solicitar protocolo',
+        titulo: 'Latência elevada (185ms) em circuito dedicado Santos',
+        regra: 'R-02 (v1.8)',
+        ultimaCobranca: '04:56 BRT — "Rafael, o chamado NOC-4819 está há 40m sem retorno da Embratel. Qual a providência tomada?"',
+        respostaAnalista: '04:58 BRT — "Estou vendo aqui agora" (ambíguo; agente solicitou protocolo/ação objetiva).',
+        proximoAcompanhamento: '05:16 BRT (aguardando esclarecimento)',
+        fatos: [
+          'Última mensagem enviada à Embratel no Chatwoot #CW-9042 às 04:16 BRT.',
+          'Resposta do analista às 04:58 BRT não contém evidência ou protocolo no Jira.'
+        ],
+        inferencia: 'Congestionamento em rota intermediária após manutenção programada.',
+        ausencia: 'Confirmação de contato telefônico ou protocolo atualizado.',
+        timeline: [
+          { hora: '04:16 BRT', origem: 'Chatwoot', texto: 'Cobrança automática enviada à Embratel.' },
+          { hora: '04:58 BRT', origem: 'Teams', texto: 'Rafael Mendes respondeu sem informar providência concreta.' }
+        ]
+      },
+      {
+        key: 'NOC-4824',
+        chatwootId: 'CW-9051',
+        cliente: 'Hospital Santa Clara',
+        circuito: 'CWB-FIB-312',
+        operadora: 'Oi Soluções',
+        prioridade: 'Atenção',
+        analistaAcionado: 'Bruno Costa',
+        teamsEstado: 'Compromisso registrado',
+        teamsTexto: 'Compromisso registrado — atualização às 05h15',
+        teamsNivel: 'normal',
+        desvioCurto: 'SLA em risco',
+        desvioCompleto: 'SLA contratual de 4h atingiu 82% do tempo consumido. Bruno Costa registrou compromisso no Teams para atualizar medição óptica até 05h15 BRT.',
+        tipoDesvio: 'SLA em risco',
+        prazoTexto: 'Restam 18min',
+        prazoNivel: 'warning',
+        acaoLabel: 'Ver compromisso',
+        titulo: 'Perda de pacotes intermitente (4,5%) — Unidade Batel',
+        regra: 'R-05 (v2.0)',
+        ultimaCobranca: '04:50 BRT — "Bruno, SLA de NOC-4824 vence às 05:22 BRT. Há previsão de atualização?"',
+        respostaAnalista: '04:52 BRT — "Aguardando técnico da Oi finalizar teste óptico; atualizo às 05:15 BRT." (Confirmado pelo analista).',
+        proximoAcompanhamento: '05:15 BRT (retomada agendada)',
+        fatos: [
+          'SLA contratual expira às 05:22 BRT.',
+          'Compromisso confirmado no banco de dados para 05:15 BRT.'
+        ],
+        inferencia: 'Degradação óptica gradual na interface de acesso.',
+        ausencia: 'Leitura de potência óptica recente ainda não anexada ao Jira.',
+        timeline: [
+          { hora: '04:50 BRT', origem: 'Agente Teams', texto: 'Cobrança enviada a Bruno Costa.' },
+          { hora: '04:52 BRT', origem: 'Compromisso', texto: 'Bruno Costa confirmou retorno para 05:15 BRT.' }
+        ]
+      },
+      {
+        key: 'NOC-4812',
+        chatwootId: 'CW-9019',
+        cliente: 'FinTech Meridian',
+        circuito: 'BHZ-DED-044',
+        operadora: 'Algar Telecom',
+        prioridade: 'Atenção',
+        analistaAcionado: 'Rafael Mendes',
+        teamsEstado: 'Aguardando resposta',
+        teamsTexto: 'Aguardando resposta — restam 26min',
+        teamsNivel: 'warning',
+        desvioCurto: 'Reconhecido sem protocolo',
+        desvioCompleto: 'Alerta reconhecido por Rafael Mendes às 04:41 BRT, porém o número de protocolo definitivo da Algar Telecom ainda não foi informado.',
+        tipoDesvio: 'Operadora sem retorno',
+        prazoTexto: 'Restam 26min',
+        prazoNivel: 'warning',
+        acaoLabel: 'Resolver com evidência',
+        titulo: 'Oscilação de túnel IPsec secundário',
+        regra: 'R-02 (v1.8)',
+        ultimaCobranca: '04:45 BRT — "Rafael, o alerta de NOC-4812 foi reconhecido. Informe o protocolo da Algar assim que disponível."',
+        respostaAnalista: 'Aguardando retorno com o número de protocolo.',
+        proximoAcompanhamento: '05:30 BRT',
+        fatos: [
+          'Alerta reconhecido por Rafael Mendes às 04:41 BRT.',
+          'Reconhecimento não encerra o monitoramento até registro de protocolo válido.'
+        ],
+        inferencia: 'Aguardando retorno de triagem N1 da Algar Telecom.',
+        ausencia: 'Número de protocolo definitivo ainda não informado.',
+        timeline: [
+          { hora: '04:41 BRT', origem: 'Reconhecimento', texto: 'Rafael Mendes reconheceu o alerta (pendente de resolução).' }
+        ]
+      },
+      {
+        key: 'NOC-4826',
+        chatwootId: 'CW-9055',
+        cliente: 'Seguradora Horizonte',
+        circuito: 'SP-CORP-8841',
+        operadora: 'TIM Corp',
+        prioridade: 'Atenção',
+        analistaAcionado: 'Bruno Costa',
+        teamsEstado: 'Aguardando resposta',
+        teamsTexto: 'Aguardando resposta — restam 34min',
+        teamsNivel: 'warning',
+        desvioCurto: 'Vínculo Jira–Chatwoot ambíguo',
+        desvioCompleto: 'Conversa #CW-9055 cita o circuito SP-CORP-8841 sem chave Jira explícita. Vínculo pendente de validação manual.',
+        tipoDesvio: 'Vínculo ambíguo',
+        prazoTexto: 'Restam 34min',
+        prazoNivel: 'warning',
+        acaoLabel: 'Validar vínculo',
+        titulo: 'Alarme de interface down — Escritório Paulista',
+        regra: 'R-07 (v1.2)',
+        ultimaCobranca: '04:53 BRT — "Bruno, a conversa #CW-9055 pertence ao chamado NOC-4826?"',
+        respostaAnalista: 'Aguardando confirmação do vínculo no Teams ou no painel.',
+        proximoAcompanhamento: '05:38 BRT',
+        fatos: [
+          'Conversa #CW-9055 cita circuito SP-CORP-8841, porém sem chave Jira explícita.',
+          'Existem 2 chamados recentes para Seguradora Horizonte.'
+        ],
+        inferencia: 'Provável correspondência com NOC-4826 pelo horário (04:50 BRT).',
+        ausencia: 'Confirmação manual do analista necessária para vincular registros.',
+        timeline: [
+          { hora: '04:50 BRT', origem: 'Chatwoot', texto: 'Nova conversa iniciada pela TIM Corp sem chave Jira.' }
+        ]
+      }
+    ];
+
+    let currentState = 'default';
+    let currentTicketKey = 'NOC-4821';
+    let currentChatwootId = 'CW-9048';
+
+    function renderBadge(nivel, label) {
+      if (nivel === 'Crítico' || nivel === 'critical') {
+        return `<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-critical-container text-on-critical-container"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span><span data-design-text-token="label-md" class="font-label text-label-md">${label}</span></span>`;
+      }
+      if (nivel === 'Atenção' || nivel === 'warning') {
+        return `<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning-container text-on-warning-container"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span><span data-design-text-token="label-md" class="font-label text-label-md">${label}</span></span>`;
+      }
+      return `<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-normal-container text-on-normal-container"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-md" class="font-label text-label-md">${label}</span></span>`;
+    }
+
+    function renderTeamsStatus(nivel, texto) {
+      const parts = texto.split(' — ');
+      const title = parts[0] || texto;
+      const sub = parts[1] || '';
+      const colorClass = nivel === 'critical' ? 'text-critical' : (nivel === 'warning' ? 'text-warning' : 'text-normal');
+      const iconName = nivel === 'critical' ? 'mark_chat_unread' : (nivel === 'warning' ? 'chat_bubble' : 'event_available');
+      return `
+        <div class="flex items-start gap-1.5">
+          <span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0 ${colorClass}" aria-hidden="true">${iconName}</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-body-md ${colorClass}">${title}</span>
+            ${sub ? `<span class="font-body text-body-sm text-on-surface-variant">${sub}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function applyFilters() {
+      if (currentState === 'loading' || currentState === 'error' || currentState === 'empty') return;
+
+      const fPrio = document.getElementById('f-prioridade').value;
+      const fOp = document.getElementById('f-operadora').value;
+      const fCli = document.getElementById('f-cliente').value;
+      const fResp = document.getElementById('f-responsavel').value;
+      const fStat = document.getElementById('f-status').value;
+      const fDesv = document.getElementById('f-desvio').value;
+
+      const filtered = TICKETS.filter(t => {
+        if (fPrio && t.prioridade !== fPrio) return false;
+        if (fOp && t.operadora !== fOp) return false;
+        if (fCli && t.cliente !== fCli) return false;
+        if (fResp && t.analistaAcionado !== fResp) return false;
+        if (fStat && t.teamsEstado !== fStat) return false;
+        if (fDesv && t.tipoDesvio !== fDesv) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('queue-tbody');
+      const tableWrap = document.getElementById('queue-table-wrapper');
+      const statePanel = document.getElementById('queue-state-panel');
+
+      document.getElementById('queue-count').textContent = `Exibindo ${filtered.length} de ${TICKETS.length} ocorrências ordenadas por urgência`;
+
+      if (filtered.length === 0) {
+        tableWrap.classList.add('hidden');
+        statePanel.classList.remove('hidden');
+        statePanel.innerHTML = `
+          <span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">filter_list_off</span>
+          <h3 class="font-title text-title-md text-on-surface">Nenhum chamado corresponde aos filtros aplicados</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Ajuste ou limpe os filtros para visualizar a fila completa do plantão.</p>
+          <button type="button" onclick="resetFilters()" class="mt-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Limpar filtros</button>
+        `;
+        return;
+      }
+
+      tableWrap.classList.remove('hidden');
+      statePanel.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(t => {
+        const isCritical = t.prazoNivel === 'critical';
+        const prazoClass = isCritical ? 'text-critical' : 'text-warning';
+        const btnClass = isCritical
+          ? 'bg-primary text-on-primary hover:bg-on-primary-container'
+          : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest';
+
+        return `
+          <tr onclick="openDrawer('${t.key}')" class="hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+            <td class="px-3 py-3.5 whitespace-nowrap">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">${t.key}</span>
+                  ${renderBadge(t.prioridade, t.prioridade)}
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${t.cliente}</span>
+              </div>
+            </td>
+            <td class="px-3 py-3.5">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${t.desvioCurto}</span>
+            </td>
+            <td class="px-3 py-3.5 whitespace-nowrap">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${t.analistaAcionado}</span>
+            </td>
+            <td class="px-3 py-3.5">
+              ${renderTeamsStatus(t.teamsNivel, t.teamsTexto)}
+            </td>
+            <td class="px-3 py-3.5 whitespace-nowrap">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md ${prazoClass} tabular-nums">${t.prazoTexto}</span>
+            </td>
+            <td class="px-3 py-3.5 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+              <button type="button" onclick="openDrawer('${t.key}')" class="px-3 py-1.5 rounded font-label text-label-md ${btnClass}">${t.acaoLabel}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      ['f-prioridade', 'f-operadora', 'f-cliente', 'f-responsavel', 'f-status', 'f-desvio'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      applyFilters();
+    }
+
+    function setPrototypeState(state) {
+      currentState = state;
+      const banner = document.getElementById('system-banner');
+      const bannerIcon = document.getElementById('system-banner-icon');
+      const bannerTitle = document.getElementById('system-banner-title');
+      const bannerDesc = document.getElementById('system-banner-desc');
+      const tableWrap = document.getElementById('queue-table-wrapper');
+      const statePanel = document.getElementById('queue-state-panel');
+
+      const pillChatwoot = document.getElementById('pill-chatwoot');
+      const pillLlm = document.getElementById('pill-llm');
+      const navLlm = document.getElementById('nav-llm-status');
+      const kpiSaude = document.getElementById('kpi-saude');
+      const kpiSaudeSub = document.getElementById('kpi-saude-sub');
+      const kpiSaudeIcon = document.getElementById('kpi-saude-icon');
+
+      pillChatwoot.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container';
+      pillChatwoot.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span class="font-label text-label-md">Chatwoot</span>';
+      pillLlm.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-normal-container text-on-normal-container';
+      pillLlm.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">smart_toy</span><span class="font-label text-label-md">Agente ativo · 05h04</span>';
+      navLlm.textContent = 'Agente ativo · últ. exec. 05h04';
+      navLlm.className = 'pl-7 font-mono text-mono-sm text-normal tabular-nums';
+      kpiSaude.textContent = 'Conexão: 4/4 ativas';
+      kpiSaudeSub.textContent = 'Atualização: em dia (05:02 BRT)';
+      kpiSaudeSub.className = 'font-body text-body-sm text-normal tabular-nums';
+      kpiSaudeIcon.textContent = 'check_circle';
+      kpiSaudeIcon.className = 'material-symbols-outlined text-[20px] text-normal';
+
+      banner.classList.add('hidden');
+      tableWrap.classList.remove('hidden');
+      statePanel.classList.add('hidden');
+
+      if (state === 'integration-down') {
+        banner.className = 'rounded p-4 border border-unavailable bg-unavailable-container text-on-unavailable-container flex items-start justify-between gap-4';
+        bannerIcon.textContent = 'cloud_off';
+        bannerTitle.textContent = 'Integração Chatwoot indisponível · Agente conversacional degradado';
+        bannerDesc.textContent = 'Última coleta bem-sucedida do Chatwoot às 04:31 BRT (atraso de 33m). Monitoramento e alertas por regras continuam ativos no backend.';
+        pillChatwoot.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-unavailable-container text-on-unavailable-container';
+        pillChatwoot.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_off</span><span class="font-label text-label-md">Chatwoot: Indisponível</span>';
+        pillLlm.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-warning-container text-on-warning-container';
+        pillLlm.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span><span class="font-label text-label-md">Agente degradado · 04h31</span>';
+        navLlm.textContent = 'Degradado · últ. exec. 04h31';
+        navLlm.className = 'pl-7 font-mono text-mono-sm text-warning tabular-nums';
+        kpiSaude.textContent = 'Conexão: 3/4 ativas';
+        kpiSaudeSub.textContent = 'Chatwoot falhou · atraso 33min';
+        kpiSaudeSub.className = 'font-body text-body-sm text-critical tabular-nums';
+        kpiSaudeIcon.textContent = 'cloud_off';
+        kpiSaudeIcon.className = 'material-symbols-outlined text-[20px] text-unavailable';
+        applyFilters();
+      } else if (state === 'stale') {
+        banner.className = 'rounded p-4 border border-warning bg-warning-container text-on-warning-container flex items-start justify-between gap-4';
+        bannerIcon.textContent = 'update_disabled';
+        bannerTitle.textContent = 'Integrações conectadas, mas dados com atraso de 14 minutos';
+        bannerDesc.textContent = 'Conexão ativa com Jira e Chatwoot, porém a última sincronização n8n foi às 04:50 BRT.';
+        kpiSaude.textContent = 'Conexão: 4/4 ativas';
+        kpiSaudeSub.textContent = 'Atualização atrasada: 14min';
+        kpiSaudeSub.className = 'font-body text-body-sm text-warning tabular-nums';
+        applyFilters();
+      } else if (state === 'loading') {
+        tableWrap.classList.add('hidden');
+        statePanel.classList.remove('hidden');
+        statePanel.innerHTML = `
+          <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">hourglass_top</span>
+          <h3 class="font-title text-title-md text-on-surface">Sincronizando chamados do Jira e respostas no Teams...</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Aguardando resposta do fluxo n8n local.</p>
+        `;
+      } else if (state === 'error') {
+        tableWrap.classList.add('hidden');
+        statePanel.classList.remove('hidden');
+        statePanel.innerHTML = `
+          <span class="material-symbols-outlined text-[32px] text-critical" aria-hidden="true">error</span>
+          <h3 class="font-title text-title-md text-on-surface">Falha ao consultar a fila operacional no banco de dados</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Código simulado: ECONNREFUSED 127.0.0.1:5432.</p>
+          <button type="button" onclick="setPrototypeState('default')" class="mt-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Tentar sincronizar novamente</button>
+        `;
+      } else if (state === 'empty') {
+        tableWrap.classList.add('hidden');
+        statePanel.classList.remove('hidden');
+        statePanel.innerHTML = `
+          <span class="material-symbols-outlined text-[32px] text-normal" aria-hidden="true">verified</span>
+          <h3 class="font-title text-title-md text-on-surface">Plantão sem incidentes ou cobranças pendentes</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Todas as 4 integrações estão conectadas e atualizadas (05:02 BRT).</p>
+        `;
+        document.getElementById('kpi-criticos').textContent = '0';
+        document.getElementById('kpi-slas').textContent = '0';
+        document.getElementById('kpi-operadoras').textContent = '0';
+        document.getElementById('kpi-alertas').textContent = '0';
+        document.getElementById('kpi-escalonamentos').textContent = '0';
+      } else {
+        document.getElementById('kpi-criticos').textContent = '2';
+        document.getElementById('kpi-slas').textContent = '3';
+        document.getElementById('kpi-operadoras').textContent = '2';
+        document.getElementById('kpi-alertas').textContent = '3';
+        document.getElementById('kpi-escalonamentos').textContent = '1';
+        applyFilters();
+      }
+    }
+
+    function openDrawer(key) {
+      const t = TICKETS.find(item => item.key === key);
+      if (!t) return;
+      currentTicketKey = t.key;
+      currentChatwootId = t.chatwootId;
+
+      document.getElementById('drawer-key').textContent = t.key;
+      document.getElementById('drawer-priority-badge').innerHTML = renderBadge(t.prioridade, t.prioridade);
+      document.getElementById('drawer-title').textContent = t.titulo;
+      document.getElementById('drawer-meta').textContent = `${t.cliente} · Circuito ${t.circuito} · ${t.operadora}`;
+      document.getElementById('drawer-rule-version').textContent = `Regra ${t.regra}`;
+
+      document.getElementById('drawer-teams-badge').innerHTML = renderBadge(t.teamsNivel === 'critical' ? 'Crítico' : (t.teamsNivel === 'warning' ? 'Atenção' : 'Normal'), t.teamsEstado);
+      document.getElementById('drawer-teams-outreach').textContent = t.ultimaCobranca;
+      document.getElementById('drawer-teams-reply').textContent = t.respostaAnalista;
+      document.getElementById('drawer-next-followup').textContent = t.proximoAcompanhamento;
+      document.getElementById('drawer-full-desc').textContent = t.desvioCompleto;
+
+      document.getElementById('drawer-ai-summary').innerHTML = `
+        <div><strong class="text-on-surface">Fatos registrados:</strong> ${t.fatos.join(' ')}</div>
+        <div><strong class="text-secondary">Inferência:</strong> ${t.inferencia}</div>
+        <div><strong class="text-critical">Informação ausente:</strong> ${t.ausencia}</div>
+      `;
+
+      document.getElementById('drawer-timeline').innerHTML = t.timeline.map(ev => `
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-mono-sm text-primary tabular-nums">${ev.hora}</span>
+            <span class="font-label text-label-md text-on-surface">${ev.origem}</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">${ev.texto}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('detail-drawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('detail-drawer').classList.add('hidden');
+    }
+
+    function performTicketAction(actionName) {
+      showSimToast(`[Simulação] "${actionName}" executada para ${currentTicketKey} às 05:04 BRT. Histórico preservado.`);
+    }
+
+    function simulateSync() {
+      document.getElementById('sync-status-text').textContent = 'Dados: 05:04 BRT';
+      showSimToast('[Simulação] Coleta manual Jira/Chatwoot disparada no n8n local.');
+    }
+
+    let toastTimer = null;
+    function showSimToast(msg) {
+      const toast = document.getElementById('sim-toast');
+      document.getElementById('sim-toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    applyFilters();
+  </script>
+
+
+</body></html>

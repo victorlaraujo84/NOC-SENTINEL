@@ -1,0 +1,6 @@
+-- NOC Sentinel — Esquema relacional PostgreSQL (migrações 001 + 002)
+-- Executado automaticamente via src/server/db/migrations.ts ao iniciar o servidor com DATABASE_URL configurada.
+-- Inclui: usuários (RBAC + teams_user_id), chamados, regras_qa, alertas_desvio, acionamentos_teams,
+-- inbox_eventos (recepção durável com lease e separação inferência/aplicação),
+-- correlacoes_mensagens, outbox_acoes_externas, llm_jobs (métricas Qwen/fila),
+-- eventos_externos_dedup e auditoria_acoes.

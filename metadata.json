@@ -1,0 +1,6 @@
+{
+  "name": "NOC Sentinel",
+  "description": "Coordenador Virtual & QA Noturno para monitoramento operacional de chamados Jira, Chatwoot e Teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

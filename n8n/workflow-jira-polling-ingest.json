@@ -1,0 +1,136 @@
+{
+  "name": "NOC Sentinel - Jira Polling to Ingest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      },
+      "id": "jira-poll-schedule",
+      "name": "Agendador (2 min)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.JIRA_BASE_URL}}/rest/api/3/search/jql",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "jql",
+              "value": "project = NOC AND resolution = Unresolved ORDER BY updated DESC"
+            },
+            {
+              "name": "maxResults",
+              "value": "50"
+            },
+            {
+              "name": "fields",
+              "value": "summary,priority,assignee,status,updated,customfield_cliente,customfield_circuito,customfield_operadora"
+            }
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth"
+      },
+      "id": "jira-fetch-issues",
+      "name": "Consultar Jira REST v3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const issues = $input.first()?.json?.issues || [];\nreturn issues.map((issue) => {\n  const f = issue.fields || {};\n  const priorityName = String(f.priority?.name || '').toLowerCase();\n  let prioridade = 'Normal';\n  if (priorityName.includes('high') || priorityName.includes('crit') || priorityName.includes('highest')) {\n    prioridade = 'Crítico';\n  } else if (priorityName.includes('med') || priorityName.includes('aten')) {\n    prioridade = 'Atenção';\n  }\n  const updated = f.updated || new Date().toISOString();\n  return {\n    json: {\n      eventId: `jira-${issue.key}-${updated}`,\n      source: 'jira',\n      chamado: {\n        key: issue.key,\n        titulo: f.summary || `Chamado ${issue.key}`,\n        cliente: f.customfield_cliente || 'Cliente não informado',\n        circuito: f.customfield_circuito || 'N/A',\n        operadora: f.customfield_operadora || 'Indefinida',\n        prioridade,\n        analistaResponsavel: f.assignee?.displayName || null,\n        incidenteJiraEncerrado: false,\n        jiraUrl: `${$env.JIRA_BASE_URL || ''}/browse/${issue.key}`\n      }\n    }\n  };\n});"
+      },
+      "id": "jira-normalize-items",
+      "name": "Normalizar Chamados NOC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{($env.NOC_API_URL || 'http://plataforma:3000') + '/api/integrations/n8n/ingest'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-n8n-webhook-secret",
+              "value": "={{$env.N8N_WEBHOOK_SECRET}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "noc-ingest-post",
+      "name": "Enviar para NOC Sentinel Ingest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Agendador (2 min)": {
+      "main": [
+        [
+          {
+            "node": "Consultar Jira REST v3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar Jira REST v3": {
+      "main": [
+        [
+          {
+            "node": "Normalizar Chamados NOC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar Chamados NOC": {
+      "main": [
+        [
+          {
+            "node": "Enviar para NOC Sentinel Ingest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1"
+}
